@@ -1,73 +1,42 @@
-# React + TypeScript + Vite
+# TSMC Supply Chain Visualization
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive map-based visualization of TSMC's global fab network, supplier ecosystem, and supply chain dependencies.
 
-Currently, two official plugins are available:
+**[Live Demo](https://nathanasimon.github.io/tsmc-supply-chain/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![React](https://img.shields.io/badge/React-19-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue) ![MapLibre](https://img.shields.io/badge/MapLibre_GL-5.19-green)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Global Fab Network** — 11 fabs across Taiwan, US, Japan, China, and Germany with capacity, technology nodes, and status
+- **Supplier Ecosystem** — 55+ suppliers across 8 categories (lithography, etch, deposition, metrology, materials, and more)
+- **Monopoly Tracking** — 11 known monopoly/near-monopoly positions highlighted with risk analysis
+- **Tier Classification** — Suppliers organized across 4 tiers by revenue and strategic importance
+- **Node Qualifications** — Which suppliers are qualified for which process nodes (2nm through mature nodes)
+- **Customer Revenue Breakdown** — Major customer locations and estimated revenue share
+- **Interactive Filtering** — Filter by category, tier, node qualification, and more
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 19** + **TypeScript** — UI framework
+- **Vite** — Build tool
+- **MapLibre GL** + **react-map-gl** — Map rendering with CartoDB dark basemap
+- **GitHub Pages** — Hosting via GitHub Actions
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Running Locally
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Building
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run preview
 ```
+
+## Data Sources
+
+All supplier and fab data is sourced from publicly available information including SEC filings, earnings reports, industry publications, and company websites.
